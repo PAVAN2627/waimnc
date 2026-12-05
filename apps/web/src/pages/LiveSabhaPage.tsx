@@ -8,29 +8,44 @@ import {
 } from "@/lib/sabha";
 
 /** Convert any YouTube / youtu.be URL to an embeddable URL */
-function toEmbedUrl(url: string): string | null {
+function toEmbedUrl(url: string, autoplay = false): string | null {
   if (!url) return null;
   try {
     const u = new URL(url);
-    if (u.pathname.startsWith("/embed/")) return url;
-    if (u.hostname === "youtu.be") {
+    let embedBase: string | null = null;
+    if (u.pathname.startsWith("/embed/")) {
+      embedBase = url;
+    } else if (u.hostname === "youtu.be") {
       const id = u.pathname.slice(1);
-      return `https://www.youtube.com/embed/${id}`;
+      if (id) embedBase = `https://www.youtube.com/embed/${id}`;
+    } else {
+      const v = u.searchParams.get("v");
+      if (v) {
+        embedBase = `https://www.youtube.com/embed/${v}`;
+      } else {
+        const liveMatch = u.pathname.match(/\/live\/([^/?]+)/);
+        if (liveMatch) {
+          embedBase = `https://www.youtube.com/embed/${liveMatch[1]}`;
+        } else {
+          const shortsMatch = u.pathname.match(/\/shorts\/([^/?]+)/);
+          if (shortsMatch) embedBase = `https://www.youtube.com/embed/${shortsMatch[1]}`;
+        }
+      }
     }
-    const v = u.searchParams.get("v");
-    if (v) return `https://www.youtube.com/embed/${v}`;
-    const liveMatch = u.pathname.match(/\/live\/([^/?]+)/);
-    if (liveMatch) return `https://www.youtube.com/embed/${liveMatch[1]}`;
-    const shortsMatch = u.pathname.match(/\/shorts\/([^/?]+)/);
-    if (shortsMatch) return `https://www.youtube.com/embed/${shortsMatch[1]}`;
+    if (!embedBase) return null;
+    if (!autoplay) return embedBase;
+    const out = new URL(embedBase);
+    out.searchParams.set("autoplay", "1");
+    out.searchParams.set("mute", "1");
+    return out.toString();
   } catch {
     // Return null if invalid URL
   }
   return null;
 }
 
-const VideoEmbed = ({ url, title }: { url: string; title: string }) => {
-  const embedUrl = toEmbedUrl(url);
+const VideoEmbed = ({ url, title, autoplay = false }: { url: string; title: string; autoplay?: boolean }) => {
+  const embedUrl = toEmbedUrl(url, autoplay);
   if (!embedUrl) {
     return (
       <a href={url} target="_blank" rel="noopener noreferrer">
@@ -191,7 +206,7 @@ const LiveSabhaPage = () => {
 
               {/* Player Container */}
               {liveNow?.videoUrl ? (
-                <VideoEmbed url={liveNow.videoUrl} title={title(liveNow)} />
+                <VideoEmbed url={liveNow.videoUrl} title={title(liveNow)} autoplay />
               ) : (
                 <div className="aspect-video bg-slate-950 rounded-2xl border border-white/10 flex items-center justify-center relative overflow-hidden p-6 shadow-inner">
                   <div className="text-center space-y-3 max-w-md">
@@ -370,9 +385,6 @@ const LiveSabhaPage = () => {
                       key={s.id}
                       className="bg-card rounded-3xl border border-border shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden group flex flex-col justify-between"
                     >
-                      {/* Only embed video if valid videoUrl was provided */}
-                      {hasVideo && <VideoEmbed url={s.videoUrl} title={title(s)} />}
-
                       <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
                         <div className="space-y-2">
                           <div className="flex flex-wrap items-center justify-between gap-2">
