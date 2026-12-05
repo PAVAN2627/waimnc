@@ -805,27 +805,31 @@ const AdminComplaints = () => {
 
       {/* Status Action Buttons (Sticky Footer) */}
       <div className="sticky bottom-0 -mx-4 -mb-4 sm:-mx-5 sm:-mb-5 p-3 px-4 sm:px-5 bg-card/95 backdrop-blur-md border-t border-border flex gap-2 flex-wrap items-center mt-auto shadow-lg z-10">
-        <Button
-          size="sm"
-          variant={c.status === "pending" ? "default" : "outline"}
-          className={c.status === "pending" ? "bg-yellow-500 hover:bg-yellow-600 text-white font-bold" : "border-yellow-400 text-yellow-700 hover:bg-yellow-50"}
-          disabled={updating === c.id}
-          onClick={() => changeStatus(c.id, "pending")}
-        >
-          {updating === c.id && (
-            <LoaderCircle className="h-3 w-3 animate-spin mr-1" />
-          )}
-          {t("प्रलंबित", "Pending")}
-        </Button>
-        <Button
-          size="sm"
-          variant={c.status === "in-progress" ? "default" : "outline"}
-          className={c.status === "in-progress" ? "bg-blue-600 hover:bg-blue-700 text-white font-bold" : "border-blue-400 text-blue-700 hover:bg-blue-50"}
-          disabled={updating === c.id}
-          onClick={() => changeStatus(c.id, "in-progress")}
-        >
-          {t("कार्यवाही सुरू", "In Progress")}
-        </Button>
+        {c.status !== "resolved" && (
+          <>
+            <Button
+              size="sm"
+              variant={c.status === "pending" ? "default" : "outline"}
+              className={c.status === "pending" ? "bg-yellow-500 hover:bg-yellow-600 text-white font-bold" : "border-yellow-400 text-yellow-700 hover:bg-yellow-50"}
+              disabled={updating === c.id}
+              onClick={() => changeStatus(c.id, "pending")}
+            >
+              {updating === c.id && (
+                <LoaderCircle className="h-3 w-3 animate-spin mr-1" />
+              )}
+              {t("प्रलंबित", "Pending")}
+            </Button>
+            <Button
+              size="sm"
+              variant={c.status === "in-progress" ? "default" : "outline"}
+              className={c.status === "in-progress" ? "bg-blue-600 hover:bg-blue-700 text-white font-bold" : "border-blue-400 text-blue-700 hover:bg-blue-50"}
+              disabled={updating === c.id}
+              onClick={() => changeStatus(c.id, "in-progress")}
+            >
+              {t("कार्यवाही सुरू", "In Progress")}
+            </Button>
+          </>
+        )}
         <Button
           size="sm"
           variant={c.status === "resolved" ? "default" : "outline"}

@@ -515,6 +515,13 @@ export class GrievancesService {
       throw new ForbiddenException('नगरसेवकांना तक्रार स्थिती बदलण्याची परवानगी नाही. (Nagarsevaks have read-only access).');
     }
 
+    // Once resolved, complaint/application cannot be reverted to pending or in-progress
+    if (existing.status === 'resolved' && updateData.status !== 'resolved') {
+      throw new ForbiddenException(
+        'एकदा तक्रार/अर्ज निराकरण (Resolved) झाल्यानंतर पुन्हा प्रलंबित किंवा कार्यवाही सुरू स्थितीत नेता येत नाही.',
+      );
+    }
+
     // Employees cannot revert status back to "pending" once in-progress or resolved
     if (
       currentUser &&

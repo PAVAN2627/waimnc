@@ -648,30 +648,34 @@ export default function AdminApplications() {
 
               {/* Status Update Actions */}
               <div className="flex gap-2 flex-wrap items-center pt-3 border-t border-border">
-                <Button
-                  size="sm"
-                  variant={selected.status === "pending" ? "default" : "outline"}
-                  className={selected.status === "pending" ? "bg-yellow-500 hover:bg-yellow-600 text-white font-bold rounded-xl" : "border-yellow-400 text-yellow-700 hover:bg-yellow-50 rounded-xl"}
-                  disabled={updating === selected.id}
-                  onClick={() => changeStatus(selected.id, "pending")}
-                >
-                  {updating === selected.id && <LoaderCircle className="h-3 w-3 animate-spin mr-1" />}
-                  {t("प्रलंबित", "Pending")}
-                </Button>
-                <Button
-                  size="sm"
-                  variant={selected.status === "in-progress" ? "default" : "outline"}
-                  className={selected.status === "in-progress" ? "bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl" : "border-blue-400 text-blue-700 hover:bg-blue-50 rounded-xl"}
-                  disabled={updating === selected.id}
-                  onClick={() => changeStatus(selected.id, "in-progress")}
-                >
-                  {t("पडताळणी सुरू", "In Progress")}
-                </Button>
+                {selected.status !== "resolved" && (
+                  <>
+                    <Button
+                      size="sm"
+                      variant={selected.status === "pending" ? "default" : "outline"}
+                      className={selected.status === "pending" ? "bg-yellow-500 hover:bg-yellow-600 text-white font-bold rounded-xl" : "border-yellow-400 text-yellow-700 hover:bg-yellow-50 rounded-xl"}
+                      disabled={updating === selected.id}
+                      onClick={() => changeStatus(selected.id, "pending")}
+                    >
+                      {updating === selected.id && <LoaderCircle className="h-3 w-3 animate-spin mr-1" />}
+                      {t("प्रलंबित", "Pending")}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant={selected.status === "in-progress" ? "default" : "outline"}
+                      className={selected.status === "in-progress" ? "bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl" : "border-blue-400 text-blue-700 hover:bg-blue-50 rounded-xl"}
+                      disabled={updating === selected.id}
+                      onClick={() => changeStatus(selected.id, "in-progress")}
+                    >
+                      {t("पडताळणी सुरू", "In Progress")}
+                    </Button>
+                  </>
+                )}
                 <Button
                   size="sm"
                   variant={selected.status === "resolved" ? "default" : "outline"}
                   className={selected.status === "resolved" ? "bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl" : "border-emerald-500 text-emerald-700 hover:bg-emerald-50 rounded-xl"}
-                  disabled={updating === selected.id}
+                  disabled={updating === selected.id || selected.status === "resolved"}
                   onClick={() => changeStatus(selected.id, "resolved")}
                 >
                   <CheckCircle className="h-3.5 w-3.5 mr-1" />
