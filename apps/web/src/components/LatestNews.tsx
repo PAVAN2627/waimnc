@@ -2,6 +2,7 @@ import { CalendarDays } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { subscribeToActiveNews, type NewsRecord } from "@/lib/news";
+import { resolvePublicUrl } from "@/lib/complaints";
 
 const LatestNews = () => {
   const { t, lang } = useLanguage();
@@ -56,9 +57,7 @@ const LatestNews = () => {
           ) : (
             <div className="space-y-0 divide-y divide-border">
               {(news.length >= 4 ? [...news, ...news] : news).map((item, i) => {
-                const url = item.externalUrl
-                  ? item.externalUrl.match(/^https?:\/\//) ? item.externalUrl : `https://${item.externalUrl}`
-                  : null;
+                const url = item.externalUrl ? resolvePublicUrl(item.externalUrl) : null;
                 return (
                   <a
                     key={i}

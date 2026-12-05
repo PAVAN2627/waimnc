@@ -118,7 +118,7 @@ export const GOVT_PORTALS: PortalItem[] = [
     subTitleEn: "Maharashtra Govt. Electronic Procurement System",
     descMr: "नगरपरिषदेच्या सर्व बांधकाम, पुरवठा व सेवा निविदांची ऑनलाइन प्रसिद्धी, ई-निविदा सादरीकरण व तांत्रिक लिफाफे उघडण्याची अधिकृत प्रणाली.",
     descEn: "Official Maharashtra portal for online tender publishing, electronic bid submission, technical/financial opening, and contract awards.",
-    url: "https://www.mahaetenders.gov.in/",
+    url: "https://mahatenders.gov.in/nicgep/app",
     category: "procurement",
     categoryMr: "ई-निविदा",
     categoryEn: "e-Tenders",

@@ -678,7 +678,8 @@ export default function AdminApplications() {
                   size="sm"
                   variant={selected.status === "pending" ? "default" : "outline"}
                   className={selected.status === "pending" ? "bg-yellow-500 hover:bg-yellow-600 text-white font-bold rounded-xl" : "border-yellow-400 text-yellow-700 hover:bg-yellow-50 rounded-xl"}
-                  disabled={updating === selected.id}
+                  disabled={updating === selected.id || selected.status !== "pending"}
+                  title={selected.status !== "pending" ? t("पडताळणी सुरू झाल्यानंतर पुन्हा प्रलंबित करता येत नाही", "Cannot revert to Pending once in progress") : undefined}
                   onClick={() => changeStatus(selected.id, "pending")}
                 >
                   {updating === selected.id && <LoaderCircle className="h-3 w-3 animate-spin mr-1" />}

@@ -23,7 +23,7 @@ const LEADERS = [
     subEn: "Commissioner & Director, Directorate of Municipal Administration, Maharashtra",
     accent: "from-purple-500 to-indigo-600",
     badgeBg: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30",
-    photo: "/abhishekkrushna.png",
+    photo: "/abhishek%20krushna.jpeg",
     icon: Shield,
   },
   {

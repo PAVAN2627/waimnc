@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useNotices } from "@/contexts/NoticeContext";
 import type { NoticeRecord } from "@/lib/notices";
+import { resolvePublicUrl } from "@/lib/complaints";
 
 const TopHeader = () => {
   const [dark, setDark] = useState(false);
@@ -15,11 +16,9 @@ const TopHeader = () => {
   };
 
   const handleNoticeClick = (notice: NoticeRecord) => {
-    if (notice.attachmentBase64) {
-      window.open(notice.attachmentBase64, "_blank", "noopener,noreferrer");
-    } else if (notice.externalUrl) {
-      const url = notice.externalUrl.match(/^https?:\/\//) ? notice.externalUrl : `https://${notice.externalUrl}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+    const raw = notice.attachmentBase64 || notice.externalUrl;
+    if (raw) {
+      window.open(resolvePublicUrl(raw), "_blank", "noopener,noreferrer");
     }
   };
 

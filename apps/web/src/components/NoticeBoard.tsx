@@ -2,6 +2,7 @@ import { Download, ExternalLink, FileText, Image as ImageIcon, Megaphone, Bell, 
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useNotices } from "@/contexts/NoticeContext";
 import { formatNoticeDate, type NoticeRecord } from "@/lib/notices";
+import { resolvePublicUrl } from "@/lib/complaints";
 
 const NoticeBoard = () => {
   const { lang, t } = useLanguage();
@@ -77,7 +78,7 @@ const NoticeBoard = () => {
                     <div className="flex items-center gap-2 mt-3 flex-wrap">
                       {notice.attachmentType === "pdf" && notice.attachmentBase64 && (
                         <a
-                          href={notice.attachmentBase64}
+                          href={resolvePublicUrl(notice.attachmentBase64)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-xs bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/30 px-3 py-1 rounded-lg font-semibold hover:bg-red-500/20 transition-all"
@@ -88,7 +89,7 @@ const NoticeBoard = () => {
                       )}
                       {notice.externalUrl && (
                         <a
-                          href={notice.externalUrl.match(/^https?:\/\//) ? notice.externalUrl : `https://${notice.externalUrl}`}
+                          href={resolvePublicUrl(notice.externalUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-xs bg-primary/10 text-primary border border-primary/30 px-3 py-1 rounded-lg font-semibold hover:bg-primary/20 transition-all"
@@ -96,12 +97,14 @@ const NoticeBoard = () => {
                           <ExternalLink className="w-3.5 h-3.5" />
                           {notice.externalUrl.includes("drive.google.com")
                             ? t("गुगल ड्राईव्ह दस्तऐवज", "Drive Document")
+                            : notice.externalUrl.includes(".pdf") || notice.externalUrl.includes("/storage/file")
+                            ? t("PDF पहा / डाउनलोड करा", "View / Download PDF")
                             : t("लिंक उघडा", "Open Link")}
                         </a>
                       )}
                       {notice.attachmentType === "image" && notice.attachmentBase64 && (
                         <a
-                          href={notice.attachmentBase64}
+                          href={resolvePublicUrl(notice.attachmentBase64)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-xs bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-lg font-semibold hover:bg-emerald-500/20 transition-all"

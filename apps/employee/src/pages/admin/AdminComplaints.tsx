@@ -817,7 +817,8 @@ const AdminComplaints = () => {
             size="sm"
             variant={c.status === "pending" ? "default" : "outline"}
             className={c.status === "pending" ? "bg-yellow-500 hover:bg-yellow-600 text-white font-bold" : "border-yellow-400 text-yellow-700 hover:bg-yellow-50"}
-            disabled={updating === c.id}
+            disabled={updating === c.id || c.status !== "pending"}
+            title={c.status !== "pending" ? t("कार्यवाही सुरू झाल्यानंतर पुन्हा प्रलंबित करता येत नाही", "Cannot revert to Pending once in progress") : undefined}
             onClick={() => changeStatus(c.id, "pending")}
           >
             {updating === c.id && (

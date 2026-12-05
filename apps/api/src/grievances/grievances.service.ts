@@ -515,6 +515,18 @@ export class GrievancesService {
       throw new ForbiddenException('नगरसेवकांना तक्रार स्थिती बदलण्याची परवानगी नाही. (Nagarsevaks have read-only access).');
     }
 
+    // Employees cannot revert status back to "pending" once in-progress or resolved
+    if (
+      currentUser &&
+      currentUser.role !== 'SUPER_ADMIN' &&
+      existing.status !== 'pending' &&
+      updateData.status === 'pending'
+    ) {
+      throw new ForbiddenException(
+        'एकदा कार्यवाही सुरू किंवा निराकरण झाल्यानंतर तक्रार/अर्ज पुन्हा प्रलंबित (Received) स्थितीत नेता येत नाही.',
+      );
+    }
+
     // IDOR / BOLA Prevention: Verify Department Officer has permission for this complaint's department
     if (currentUser && currentUser.role === 'DEPT_OFFICER') {
       let allowedDepts: string[] = [];

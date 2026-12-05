@@ -203,7 +203,7 @@ const Tenders = () => {
                 </p>
                 <div className="pt-2 flex justify-center gap-3">
                   <a
-                    href="https://www.mahaetenders.gov.in/"
+                    href="https://mahatenders.gov.in/nicgep/app"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold transition-colors"

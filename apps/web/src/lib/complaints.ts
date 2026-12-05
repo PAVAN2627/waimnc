@@ -49,6 +49,22 @@ export function getAttachmentUrl(attachment: ComplaintAttachment | any): string 
   return `${basePath}/storage/file?pathname=${encodeURIComponent(raw)}`;
 }
 
+export function resolvePublicUrl(raw?: string | null): string {
+  if (!raw) return "";
+  const trimmed = String(raw).trim();
+  if (!trimmed) return "";
+  if (
+    trimmed.startsWith("/") ||
+    trimmed.startsWith("http://") ||
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("data:") ||
+    trimmed.startsWith("blob:")
+  ) {
+    return getAttachmentUrl(trimmed);
+  }
+  return `https://${trimmed}`;
+}
+
 export function normalizeAttachment(att: any): ComplaintAttachment {
   if (typeof att === "string") {
     const isImg = /\.(jpe?g|png|webp|gif|svg)$/i.test(att) || att.startsWith("data:image/");
