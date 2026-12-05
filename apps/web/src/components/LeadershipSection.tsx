@@ -11,7 +11,7 @@ const LEADERS = [
     subEn: "Directly Elected Mayor, Wai Municipal Council",
     accent: "from-amber-500 to-orange-600",
     badgeBg: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30",
-    photo: "/nagaradhyaksh.jpeg",
+    photo: "/nagaradhyaksh.jpeg?v=2",
     icon: Crown,
   },
   {

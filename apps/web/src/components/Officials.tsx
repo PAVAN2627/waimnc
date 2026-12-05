@@ -4,7 +4,7 @@ import { subscribeToActiveOfficials, type OfficialRecord } from "@/lib/officials
 
 // Photos stored in /public — these map to officials seeded in DB by their name keywords
 const LOCAL_PHOTO_MAP: Record<string, string> = {
-  "नगराध्यक्ष": "/nagaradhyaksh.jpeg",
+  "नगराध्यक्ष": "/nagaradhyaksh.jpeg?v=2",
   "उपनगराध्यक्ष": "/upnagaradhyaksh.jpeg",
   "sanjivani": "/sanjivani_dalvi.png",
   "संजीवनी": "/sanjivani_dalvi.png",
